@@ -1,7 +1,9 @@
 import java.util.Scanner;
 class Car {
-    String name;
-    int speed;
+    final String name;
+    final int speed;
+    final static int MIN_SPEED = 0;
+    final static int MAX_SPEED = 250;
     Car(String carName, int carSpeed) {
         this.name = carName;
         this.speed = carSpeed;
@@ -30,12 +32,17 @@ public class Main {
             String name = scanner.next();
             int speed;
             while (true) {
-                System.out.println("Введите скорость машины №" + i + ":");
-                speed = scanner.nextInt();
-                if ((0 > speed) || (speed > 250)) {
+                try {
+                    System.out.println("Введите скорость машины №" + i + ":");
+                    speed = scanner.nextInt();
+                    if ((Car.MIN_SPEED > speed) || (speed > Car.MAX_SPEED)) {
+                        System.out.println("Неправильная скорость");
+                    } else {
+                        break;
+                    }
+                } catch (Exception e) {
                     System.out.println("Неправильная скорость");
-                } else {
-                    break;
+                    scanner.nextLine();
                 }
             }
             Car result = new Car(name, speed);
